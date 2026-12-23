@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sliding Puzzle</title>
+<meta name="description" content="Sliding Puzzle — 3×3, 4×4 and 5×5 numbered tiles and picture mode, daily scramble, offline.">
+<meta name="theme-color" content="#0F172A">
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sliding Puzzle">
+<link rel="stylesheet" href="./src/styles/tokens.css?v=20261223-sp01">
+<link rel="stylesheet" href="./src/styles/app.css?v=20261223-sp01">
+</head>
+<body>
+<main class="shell">
+  <header class="topbar">
+    <div><h1>Sliding Puzzle</h1><p class="sub" id="dailyLabel"></p></div>
+    <div class="top-actions">
+      <button id="soundBtn" class="icon-btn" aria-label="Toggle sound">♪</button>
+      <button id="themeBtn" class="icon-btn" aria-label="Toggle theme">◐</button>
+      <button id="rulesBtn" class="icon-btn" aria-label="How to play">?</button>
+    </div>
+  </header>
+
+  <section class="controls" aria-label="Game options">
+    <div class="seg" id="sizeSeg" role="group" aria-label="Grid size">
+      <button data-size="3">3×3</button>
+      <button data-size="4" class="active">4×4</button>
+      <button data-size="5">5×5</button>
+    </div>
+    <div class="seg" id="modeSeg" role="group" aria-label="Tiles">
+      <button data-mode="numbers" class="active">Numbers</button>
+      <button data-mode="picture">Picture</button>
+    </div>
+  </section>
+
+  <section class="hud" aria-live="polite">
+    <div class="stat"><span>Moves</span><strong id="moves">0</strong></div>
+    <div class="stat"><span>Placed</span><strong id="placed">0/15</strong></div>
+    <div class="stat"><span>Time</span><strong id="time">0:00</strong></div>
+    <button id="undoBtn">Undo</button>
+    <button id="peekBtn" hidden>Peek</button>
+    <button id="dailyBtn">Daily</button>
+    <button id="newBtn" class="primary">New game</button>
+  </section>
+
+  <div id="board" class="board" role="grid" aria-label="Sliding tiles"></div>
+  <p id="message" class="message" aria-live="polite"></p>
+  <section class="stats" id="statsBox"></section>
+</main>
+
+<dialog id="rulesDialog">
+  <h2>How to play</h2>
+  <p>Slide tiles into the empty space until they read in order, left to right, top to bottom, with the empty space last. In Picture mode, rebuild the scene — the small number on each tile is its home position, and <strong>Peek</strong> shows the finished picture.</p>
+  <p><strong>Tap or click</strong> any tile in the empty space’s row or column to slide the whole row segment. <strong>Swipe</strong> on touch, drag with the mouse, or use <strong>arrow keys / WASD</strong> to slide one tile. <strong>U</strong> undoes. Every shuffle is guaranteed solvable.</p>
+  <p><strong>Daily:</strong> the same scramble for everyone today, size rotates by weekday, with a streak for finishing.</p>
+  <h3>Install on your phone</h3>
+  <p>Android: tap <strong>Install app</strong> when it appears, or use the browser menu’s Install app. iPhone/iPad Safari: tap <strong>Share → Add to Home Screen</strong>. Desktop Chrome/Edge: click the install icon in the address bar. Installed, it opens full-screen, works offline, and keeps stats on your device.</p>
+  <button class="primary" id="closeRules">Got it</button>
+</dialog>
+
+<dialog id="winDialog">
+  <h2>Solved!</h2>
+  <p id="winText"></p>
+  <div class="win-actions">
+    <button class="primary" id="againBtn">Play again</button>
+    <button id="shareBtn">Share result</button>
+    <button id="closeWin">Close</button>
+  </div>
+</dialog>
+
+<script type="module" src="./src/app.js?v=20261223-sp01"></script>
+</body>
+</html>
